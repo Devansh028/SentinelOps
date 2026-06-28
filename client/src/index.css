@@ -1,0 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Outfit', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  --color-background: var(--color-background-val, #020617);
+  --color-secondary-bg: var(--color-secondary-bg-val, #071021);
+  --color-card-bg: var(--color-card-bg-val, rgba(10, 15, 30, 0.7));
+  --color-primary: #2563FF;
+  --color-primary-hover: #3B82F6;
+  --color-text-primary: var(--color-text-primary-val, #F8FAFC);
+  --color-text-secondary: var(--color-text-secondary-val, #94A3B8);
+  --color-success: #22C55E;
+  --color-warning: #F59E0B;
+  --color-danger: #EF4444;
+  --color-border-custom: var(--color-border-custom-val, rgba(255, 255, 255, 0.08));
+  --color-glow: var(--color-glow-val, rgba(37, 99, 255, 0.5));
+  --color-surface: var(--color-surface-val, #0a0f1d);
+  --color-sidebar-bg: var(--color-sidebar-bg-val, #071021);
+  --color-topbar-bg: var(--color-topbar-bg-val, #020617);
+}
+
+:root {
+  --color-background-val: #020617;
+  --color-secondary-bg-val: #071021;
+  --color-card-bg-val: rgba(11, 18, 32, 0.7);
+  --color-text-primary-val: #F8FAFC;
+  --color-text-secondary-val: #94A3B8;
+  --color-border-custom-val: rgba(255, 255, 255, 0.08);
+  --color-surface-val: #0a0f1d;
+  --color-glow-val: rgba(37, 99, 255, 0.5);
+  --color-sidebar-bg-val: #071021;
+  --color-topbar-bg-val: #020617;
+}
+
+html.light {
+  --color-background-val: #F8FAFC;
+  --color-secondary-bg-val: #F1F5F9;
+  --color-card-bg-val: #FFFFFF;
+  --color-text-primary-val: #0F172A;
+  --color-text-secondary-val: #475569;
+  --color-border-custom-val: #E2E8F0;
+  --color-surface-val: #FFFFFF;
+  --color-glow-val: rgba(37, 99, 255, 0.06);
+  --color-sidebar-bg-val: #FFFFFF;
+  --color-topbar-bg-val: #FFFFFF;
+}
+
+/* Custom Base Styles */
+html, body {
+  background-color: var(--color-background-val);
+  color: var(--color-text-primary-val);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Custom Utilities for Premium Look */
+.glass-panel {
+  background: var(--color-card-bg-val);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border-custom-val);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.glass-panel-interactive {
+  background: var(--color-card-bg-val);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border-custom-val);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.glass-panel-interactive:hover {
+  border-color: rgba(37, 99, 255, 0.4);
+  box-shadow: 0 0 25px rgba(37, 99, 255, 0.15), 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+  transform: translateY(-2px);
+}
+
+html.light .glass-panel {
+  background: #FFFFFF;
+  backdrop-filter: none;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+html.light .glass-panel-interactive {
+  background: #FFFFFF;
+  backdrop-filter: none;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+html.light .glass-panel-interactive:hover {
+  border-color: #2563EB;
+  box-shadow: 0 10px 30px rgba(37, 99, 255, 0.08), 0 4px 12px rgba(0, 0, 0, 0.03);
+  transform: translateY(-2px);
+}
+
+.neon-glow-blue {
+  box-shadow: 0 0 25px rgba(37, 99, 255, 0.25);
+}
+
+.glow-text-blue {
+  text-shadow: 0 0 10px rgba(37, 99, 255, 0.4);
+}
+
+html.light .glow-text-blue {
+  text-shadow: none; /* remove glow in light mode for readability */
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #020617;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #071021;
+  border-radius: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2563FF;
+}
+
+html.light ::-webkit-scrollbar-track {
+  background: #F8FAFC;
+}
+
+html.light ::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border: 1px solid #F1F5F9;
+}
+
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: #2563EB;
+}
+
+/* Background Grid Overlay */
+.grid-bg {
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+html.light .grid-bg {
+  background-image: 
+    linear-gradient(to right, rgba(15, 23, 42, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.02) 1px, transparent 1px);
+}
+
+.radial-glow {
+  background: radial-gradient(circle at 50% -20%, rgba(37, 99, 255, 0.15) 0%, transparent 60%);
+}
+
+html.light .radial-glow {
+  background: radial-gradient(circle at 50% -20%, rgba(37, 99, 255, 0.08) 0%, transparent 60%);
+}
+
+/* Custom Enterprise Design System Utilities */
+.btn-primary {
+  @apply rounded-xl px-4 py-2 bg-primary hover:bg-primary-hover text-white font-semibold text-xs transition-all duration-300 shadow-md flex items-center justify-center gap-2 cursor-pointer;
+}
+
+.input-primary {
+  @apply rounded-xl border border-border-custom bg-secondary-bg/50 focus:border-primary/40 focus:outline-none focus:ring-2 focus:ring-primary/10 transition-all duration-300 text-xs text-text-primary px-3.5 py-2.5 placeholder-text-secondary/40;
+}
+
+.card-primary {
+  @apply rounded-2xl p-5 transition-all duration-300 hover:border-primary/20 hover:shadow-[0_0_20px_rgba(37,99,255,0.08)] text-left;
+  background: var(--color-card-bg-val);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--color-border-custom-val);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+}
+
+.modal-primary {
+  @apply rounded-3xl p-6 shadow-2xl backdrop-blur-2xl text-left;
+  background: rgba(11, 19, 41, 0.95);
+  border: 1px solid var(--color-border-custom-val);
+}
